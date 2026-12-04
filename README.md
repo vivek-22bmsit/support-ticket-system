@@ -6,7 +6,7 @@ A full-stack support ticket application with role-based access for customers and
 
 - **Frontend:** React, Vite, Tailwind CSS v4, React Router, Axios, and Lucide icons.
 - **Backend:** Node.js, Express, JWT authentication, bcryptjs password hashing, and Zod validation.
-- **Database:** SQLite with Prisma v5. The local database is stored in `backend/prisma/dev.db`; no external database service is required.
+- **Database:** SQLite for local development and PostgreSQL for hosting, both with Prisma v5.
 - **Tests:** Jest and Supertest integration tests for the backend API.
 
 ## Project structure
@@ -44,13 +44,13 @@ Requirements: Node.js 20.19+ (or 22.12+) and npm.
    npm install
    ```
 
-3. Create `backend/.env` from `backend/.env.example`. Replace the JWT secret placeholder with a random value of at least 32 characters, including for local use. One way to generate a value is `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. The SQLite URL can remain `file:./dev.db`.
-4. Generate the Prisma client, create the local database schema, and load demo data:
+3. Create `backend/.env` from `backend/.env.example`. Replace the JWT secret placeholder with a random value of at least 32 characters. The local SQLite URL can remain `file:./dev.db`.
+4. Generate the SQLite Prisma client, create the local database schema, and load demo data:
 
    ```sh
-   npx prisma generate
-   npx prisma migrate dev
-   npx prisma db seed
+   npm run prisma:generate
+   npm run prisma:migrate
+   npm run db:seed
    ```
 
 5. Start the API in a terminal:
@@ -76,19 +76,13 @@ Requirements: Node.js 20.19+ (or 22.12+) and npm.
 
 ## Database migrations and seed data
 
-The SQLite database file is local and ignored by Git. Apply the checked-in migrations to a development database with:
-
-```sh
-npx prisma migrate dev
-```
+The local SQLite database file is ignored by Git. `npm run prisma:migrate` applies the local schema with `prisma db push`. Hosted PostgreSQL uses the checked-in migrations with `npm run prisma:deploy`.
 
 Seed (or re-seed) the demo accounts and sample tickets with:
 
 ```sh
-npx prisma db seed
+npm run db:seed
 ```
-
-For quick schema prototyping without recording migration history, `npx prisma db push` applies the current Prisma schema directly.
 
 ## Automated tests
 
@@ -98,18 +92,26 @@ From `backend/`, run:
 npm test
 ```
 
-The test suite uses a separate test database and should not modify the local development database.
+The test suite uses a separate SQLite test database and should not modify the local development database.
 
-## Deploy on Render
+## Free deployment on Render and Supabase
 
-The repository includes a Render Blueprint (`render.yaml`) that builds the React frontend and Node API into one web service. The API serves the frontend and stores SQLite data on a persistent disk.
+The Render Blueprint (`render.yaml`) builds and serves the frontend and API from one free web service. Supabase provides the hosted PostgreSQL database. No persistent Render disk is used, so app data stays in PostgreSQL across Render restarts.
 
-1. Push this repository to GitHub.
-2. In Render, choose **New → Blueprint** and connect this GitHub repository.
-3. Review and apply the `support-ticket-system` service. Render generates the JWT secret. The persistent disk requires a paid web service; check Render's current pricing before applying.
-4. Once the deploy finishes, open the service URL. Check `https://<your-service>.onrender.com/api/health` for `{"status":"ok"}`.
+1. Create a Supabase project on its Free plan.
+2. In Supabase, open **Connect** and copy the PostgreSQL **Session pooler** connection string.
+3. In Render, choose **New → Blueprint** and connect this GitHub repository. When prompted, set `DATABASE_URL` to the Supabase connection string. Render generates `JWT_SECRET` for you.
+4. Apply the Blueprint. When deployment finishes, open the Render service URL. Check `https://<your-service>.onrender.com/api/health` for `{"status":"ok"}`.
 
-The production database starts empty. To add demo accounts, use Render's Shell for the service and run `cd backend && npm run db:seed`. The seed command creates the demo accounts documented above, so replace or remove them before sharing the live app with real users.
+Render Free services sleep after 15 minutes without requests; the first request after sleep can take about a minute to wake up. Supabase Free currently includes a 500 MB database and may pause a project after a week of low activity. A paused Supabase project can be restored from its dashboard. Free projects do not include downloadable database backups, so this setup is best for a demo or learning project, not data people depend on. See [Render's free service limits](https://render.com/docs/free) and [Supabase's free plan](https://supabase.com/pricing).
+
+To use the admin dashboard on the live app, first register your own user account. Then open the Supabase SQL Editor and promote only your account:
+
+```sql
+UPDATE "User" SET role = 'ADMIN' WHERE email = 'your-email@example.com';
+```
+
+Do not run the demo seed on a public deployment. It creates publicly documented demo credentials.
 
 ## Demo credentials
 

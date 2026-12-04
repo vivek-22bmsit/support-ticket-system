@@ -2,18 +2,14 @@ services:
   - type: web
     name: support-ticket-system
     runtime: node
-    plan: 0.5c-512mb
-    buildCommand: cd backend && npm ci && npx prisma generate && cd ../frontend && npm ci && VITE_API_URL=/api npm run build
+    plan: free
+    buildCommand: cd backend && npm ci && npx prisma generate --schema prisma/schema.prisma && cd ../frontend && npm ci && VITE_API_URL=/api npm run build
     startCommand: cd backend && npx prisma migrate deploy && npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        value: file:/opt/render/project/src/backend/prisma/data/production.db
+        sync: false
       - key: JWT_SECRET
         generateValue: true
-    disk:
-      name: ticket-data
-      mountPath: /opt/render/project/src/backend/prisma/data
-      sizeGB: 1
