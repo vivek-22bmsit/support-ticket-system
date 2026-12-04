@@ -6,7 +6,7 @@ A full-stack support ticket application with role-based access for customers and
 
 - **Frontend:** React, Vite, Tailwind CSS v4, React Router, Axios, and Lucide icons.
 - **Backend:** Node.js, Express, JWT authentication, bcryptjs password hashing, and Zod validation.
-- **Database:** SQLite for local development and PostgreSQL for hosting, both with Prisma v5.
+- **Database:** SQLite with Prisma v5 for local development and the assessment deployment.
 - **Tests:** Jest and Supertest integration tests for the backend API.
 
 ## Project structure
@@ -76,7 +76,7 @@ Requirements: Node.js 20.19+ (or 22.12+) and npm.
 
 ## Database migrations and seed data
 
-The local SQLite database file is ignored by Git. `npm run prisma:migrate` applies the local schema with `prisma db push`. Hosted PostgreSQL uses the checked-in migrations with `npm run prisma:deploy`.
+The SQLite database file is local and ignored by Git. Use `npm run prisma:migrate` to apply schema changes during development. The checked-in migrations are also applied when the app starts on Render.
 
 Seed (or re-seed) the demo accounts and sample tickets with:
 
@@ -94,24 +94,15 @@ npm test
 
 The test suite uses a separate SQLite test database and should not modify the local development database.
 
-## Free deployment on Render and Supabase
+## Free assessment deployment on Render
 
-The Render Blueprint (`render.yaml`) builds and serves the frontend and API from one free web service. Supabase provides the hosted PostgreSQL database. No persistent Render disk is used, so app data stays in PostgreSQL across Render restarts.
+The Render Blueprint (`render.yaml`) builds and serves the frontend and API from one free web service. It uses SQLite and seeds the demo accounts and tickets each time the service starts, so you can try both customer and admin functionality without creating a separate database account.
 
-1. Create a Supabase project on its Free plan.
-2. In Supabase, open **Connect** and copy the PostgreSQL **Session pooler** connection string.
-3. In Render, choose **New → Blueprint** and connect this GitHub repository. When prompted, set `DATABASE_URL` to the Supabase connection string. Render generates `JWT_SECRET` for you.
-4. Apply the Blueprint. When deployment finishes, open the Render service URL. Check `https://<your-service>.onrender.com/api/health` for `{"status":"ok"}`.
+1. In Render, choose New, then Blueprint, and connect this GitHub repository.
+2. Apply the `support-ticket-system` service. Render generates the JWT secret automatically.
+3. After deployment, open your Render service URL. The API health check is /api/health and should return status ok.
 
-Render Free services sleep after 15 minutes without requests; the first request after sleep can take about a minute to wake up. Supabase Free currently includes a 500 MB database and may pause a project after a week of low activity. A paused Supabase project can be restored from its dashboard. Free projects do not include downloadable database backups, so this setup is best for a demo or learning project, not data people depend on. See [Render's free service limits](https://render.com/docs/free) and [Supabase's free plan](https://supabase.com/pricing).
-
-To use the admin dashboard on the live app, first register your own user account. Then open the Supabase SQL Editor and promote only your account:
-
-```sql
-UPDATE "User" SET role = 'ADMIN' WHERE email = 'your-email@example.com';
-```
-
-Do not run the demo seed on a public deployment. It creates publicly documented demo credentials.
+Render Free services sleep after 15 minutes without requests and may take about a minute to wake up. Their filesystem is temporary, so accounts and tickets you create can be cleared when the service sleeps or restarts. The startup seed restores the sample accounts and tickets for the next demo session. This setup is meant for an assessment demo, not long-term data storage. See [Render free service limits](https://render.com/docs/free).
 
 ## Demo credentials
 
@@ -121,11 +112,11 @@ Do not run the demo seed on a public deployment. It creates publicly documented 
 | User | `user1@example.com` | `User@123` |
 | User | `user2@example.com` | `User@123` |
 
-These public sample credentials are for local demonstration only. Do not use them in a deployed environment.
+These are public assessment-demo credentials. Use them only to demonstrate this project.
 
 ## Known limitations and future improvements
 
-- This is a local SQLite-backed demonstration; production deployments should evaluate their hosting, backup, and database-concurrency requirements.
+- The free assessment deployment uses temporary SQLite storage; do not use it for data that needs to persist.
 - JWTs are bearer tokens, so production deployments should review token lifetime, storage, rotation, and revocation strategy.
 - Useful next steps include pagination, audit history, password reset and email verification, rate limiting, and deployment-specific observability.
 

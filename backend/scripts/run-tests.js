@@ -28,8 +28,7 @@ function cleanTestDatabase() {
 
 try {
   cleanTestDatabase();
-  runNodeScript(path.join(backendDir, "node_modules", "prisma", "build", "index.js"), ["generate", "--schema", "prisma/schema.sqlite.prisma"]);
-  runNodeScript(path.join(backendDir, "node_modules", "prisma", "build", "index.js"), ["db", "push", "--schema", "prisma/schema.sqlite.prisma"]);
+  runNodeScript(path.join(backendDir, "node_modules", "prisma", "build", "index.js"), ["migrate", "deploy"]);
   runNodeScript(path.join(backendDir, "node_modules", "jest", "bin", "jest.js"), ["--runInBand"]);
 } finally {
   cleanTestDatabase();
