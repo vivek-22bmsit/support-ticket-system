@@ -5,6 +5,19 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const hadSessionToken = Boolean(error.config?.headers?.Authorization)
+    if (error.response?.status === 401 && hadSessionToken) {
+      localStorage.removeItem('support-ticket-token')
+      localStorage.removeItem('support-ticket-user')
+      window.dispatchEvent(new Event('support-ticket-session-expired'))
+    }
+    return Promise.reject(error)
+  },
+)
+
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('support-ticket-token')
   if (token) config.headers.Authorization = `Bearer ${token}`
