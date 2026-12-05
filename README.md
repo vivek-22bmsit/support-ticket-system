@@ -2,6 +2,9 @@
 
 A full-stack support ticket application with role-based access for customers and administrators. Users can create and manage their own open tickets; administrators can review every ticket and update its status.
 
+- **Source code:** [GitHub repository](https://github.com/vivek-22bmsit/support-ticket-system)
+- **Live demo:** [Support Ticket System](https://support-ticket-system-0906.onrender.com/)
+
 ## Technology choices
 
 - **Frontend:** React, Vite, Tailwind CSS v4, React Router, Axios, and Lucide icons.
@@ -94,6 +97,8 @@ npm test
 
 The test suite uses a separate SQLite test database and should not modify the local development database.
 
+During submission checks, `npm test` stopped during Prisma migration setup with a SQLite `Schema engine error` before Jest ran. Frontend lint and production build pass; the backend integration suite still needs to be run successfully in a compatible environment.
+
 ## Free assessment deployment on Render
 
 The Render Blueprint (`render.yaml`) builds and serves the frontend and API from one free web service. It uses SQLite and seeds the demo accounts and tickets each time the service starts, so you can try both customer and admin functionality without creating a separate database account.
@@ -108,7 +113,7 @@ Render Free services sleep after 15 minutes without requests and may take about 
 
 | Role | Email | Password |
 |---|---|---|
-| Admin — Arjun Sharma | `admin@example.com` | `Admin@123` |
+| Admin - Arjun Sharma | `admin@example.com` | `Admin@123` |
 | User — Vivek Kumar | `user1@example.com` | `User@123` |
 | User — Rohan Kumar | `user2@example.com` | `User@123` |
 
@@ -122,4 +127,4 @@ These are public assessment-demo credentials. Use them only to demonstrate this 
 
 ## AI assistance disclosure
 
-Copilot AI assistance through Copilot SDK in VS Code was used to help scaffold the application and generate boilerplate. The implementation was reviewed and validated with the available build and test commands.
+Copilot AI assistance through Copilot SDK in VS Code was used to help scaffold the application and generate boilerplate. Frontend lint and production build were verified; see the automated tests section for the backend test-run limitation.
