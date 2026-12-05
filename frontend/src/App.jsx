@@ -169,7 +169,7 @@ function AuthPage({ mode }) {
       : account === 'admin'
       ? { email: 'admin@example.com', password: 'Admin@123' }
       : { email: 'user1@example.com', password: 'User@123' }
-    setValues({ name: isRegister ? 'Aarav Sharma' : '', ...demo, confirmPassword: demo.password })
+    setValues({ name: isRegister ? 'Vivek Kumar' : '', ...demo, confirmPassword: demo.password })
     setErrors({})
     setServerError('')
   }

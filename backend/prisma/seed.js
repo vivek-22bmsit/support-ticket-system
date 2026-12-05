@@ -16,8 +16,8 @@ async function main() {
     }),
     prisma.user.upsert({
       where: { email: "user1@example.com" },
-      update: { name: "Aditi Patel", passwordHash: userPassword, role: "USER" },
-      create: { name: "Aditi Patel", email: "user1@example.com", passwordHash: userPassword, role: "USER" },
+      update: { name: "Vivek Kumar", passwordHash: userPassword, role: "USER" },
+      create: { name: "Vivek Kumar", email: "user1@example.com", passwordHash: userPassword, role: "USER" },
     }),
     prisma.user.upsert({
       where: { email: "user2@example.com" },
