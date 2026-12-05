@@ -108,9 +108,9 @@ Render Free services sleep after 15 minutes without requests and may take about 
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@example.com` | `Admin@123` |
-| User | `user1@example.com` | `User@123` |
-| User | `user2@example.com` | `User@123` |
+| Admin — Arjun Sharma | `admin@example.com` | `Admin@123` |
+| User — Aditi Patel | `user1@example.com` | `User@123` |
+| User — Rohan Kumar | `user2@example.com` | `User@123` |
 
 These are public assessment-demo credentials. Use them only to demonstrate this project.
 

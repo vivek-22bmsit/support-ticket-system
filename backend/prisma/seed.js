@@ -11,18 +11,18 @@ async function main() {
   const [admin, user1, user2] = await Promise.all([
     prisma.user.upsert({
       where: { email: "admin@example.com" },
-      update: { name: "Support Admin", passwordHash: adminPassword, role: "ADMIN" },
-      create: { name: "Support Admin", email: "admin@example.com", passwordHash: adminPassword, role: "ADMIN" },
+      update: { name: "Arjun Sharma", passwordHash: adminPassword, role: "ADMIN" },
+      create: { name: "Arjun Sharma", email: "admin@example.com", passwordHash: adminPassword, role: "ADMIN" },
     }),
     prisma.user.upsert({
       where: { email: "user1@example.com" },
-      update: { name: "Alex Morgan", passwordHash: userPassword, role: "USER" },
-      create: { name: "Alex Morgan", email: "user1@example.com", passwordHash: userPassword, role: "USER" },
+      update: { name: "Aditi Patel", passwordHash: userPassword, role: "USER" },
+      create: { name: "Aditi Patel", email: "user1@example.com", passwordHash: userPassword, role: "USER" },
     }),
     prisma.user.upsert({
       where: { email: "user2@example.com" },
-      update: { name: "Jamie Lee", passwordHash: userPassword, role: "USER" },
-      create: { name: "Jamie Lee", email: "user2@example.com", passwordHash: userPassword, role: "USER" },
+      update: { name: "Rohan Kumar", passwordHash: userPassword, role: "USER" },
+      create: { name: "Rohan Kumar", email: "user2@example.com", passwordHash: userPassword, role: "USER" },
     }),
   ]);
 
